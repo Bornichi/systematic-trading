@@ -1,0 +1,13 @@
+# Python 3.12+ (developed on 3.14)
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+yfinance
+vectorbt
+arch
+fredapi
+ib_insync
+# TA-Lib needs the C library first: `brew install ta-lib`, then pip install TA-Lib
+TA-Lib

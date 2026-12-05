@@ -1,0 +1,21 @@
+# Local / machine files
+.DS_Store
+.claude/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Secrets (never commit)
+.env
+*.key
+settings*.yaml
+
+# Data caches (re-downloadable)
+data/
+
+# Live trading logs (keep local)
+results/runner_state.json
+results/runner_log.json
+results/ibkr_log.json

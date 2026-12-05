@@ -1,0 +1,12 @@
+{
+  "_warning": "THIS FILE CONTAINS TEST-PERIOD (2024-01-01 \u2192 present) METRICS. Do not load during development or parameter selection \u2014 these are the single unbiased holdout estimates for the system.",
+  "_sealed_date": "2026-05-05",
+  "vol_sizing": {
+    "period": "2024-01-01 to present",
+    "test_sharpe": 1.39,
+    "test_cagr": 0.1358,
+    "test_dd": -0.0992,
+    "source_notebook": "notebooks/stage5/vol_sizing.ipynb",
+    "source_cell": "Cell 8b"
+  }
+}

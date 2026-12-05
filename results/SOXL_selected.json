@@ -1,0 +1,19 @@
+{
+  "ticker": "SOXL",
+  "ema1": 8,
+  "ema2": 32,
+  "ema3": 106,
+  "is_sharpe": 0.7696,
+  "val_sharpe": 0.8944,
+  "val_return": null,
+  "val_maxdd": null,
+  "val_sortino": null,
+  "val_winrate": null,
+  "val_pf": null,
+  "val_trades": null,
+  "selected_by": "oos_rank_1",
+  "train_end": "2021-12-31",
+  "val_start": "2022-01-03",
+  "val_end": "2023-12-31",
+  "run_date": "2026-05-26"
+}

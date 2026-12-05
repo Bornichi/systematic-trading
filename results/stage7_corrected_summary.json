@@ -1,0 +1,20 @@
+{
+  "version": "audit_corrected",
+  "assets": [
+    "ASML",
+    "BTC-USD",
+    "COKE",
+    "GLD",
+    "SOXL",
+    "SPY",
+    "TQQQ",
+    "XLF"
+  ],
+  "sizing_mode": "equal_weight",
+  "target_vol": 0.3,
+  "is_period": "2015-01-01 to 2021-12-31",
+  "val_period": "2022-01-01 to 2023-12-31",
+  "test_period": "2024-01-01 to present (sealed holdout)",
+  "split": "3-way: IS (2015-2021-12-31) for grid search | VAL (2022-2023) IS winner eval | TEST (2024+) sealed holdout",
+  "note": "Vol target, spillover thresholds, and universe set by financial principle."
+}
