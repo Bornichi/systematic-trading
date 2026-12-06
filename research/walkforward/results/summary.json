@@ -61,7 +61,7 @@
     "sharpe": 0.2655291365491939,
     "max_dd": -0.20049227514331303,
     "calmar": 0.10662089997908988,
-    "boot_p_sharpe_not_better": 0.0002,
+    "boot_p_sharpe_not_better": 1.0,
     "boot_sharpe_diff_5_50_95": [
       -1.166784588747267,
       -0.7716708666577421,

@@ -252,7 +252,7 @@ def block_bootstrap_sharpe_diff(a, b, reps, block, seed=0):
         s = x[idx]
         diffs[k] = (s[:, 0].mean() / s[:, 0].std() - s[:, 1].mean() / s[:, 1].std()) * np.sqrt(252)
     worse = (diffs <= 0).mean()
-    return worse / reps, np.percentile(diffs, [5, 50, 95])
+    return float(worse), np.percentile(diffs, [5, 50, 95])
 
 
 def main():
