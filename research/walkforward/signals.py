@@ -100,3 +100,25 @@ def donchian_pyramid(close, tema, don_period=20, max_adds=2, add_size=0.5):
                 last = cur
             out[i] = 1.0 + adds * add_size
     return out
+
+
+@nb.njit(cache=True)
+def tema_signal_sturdy(close, e1n, e2n, e3n):
+    """Enter on any upward cross (as the engine does); exit ONLY when fast crosses below slow."""
+    e1 = ema(close, e1n)
+    e2 = ema(close, e2n)
+    e3 = ema(close, e3n)
+    n = len(close)
+    out = np.zeros(n)
+    in_trade = False
+    prev = 0.0
+    for i in range(n):
+        entry = _above(e1, e2, i) or _above(e1, e3, i) or _above(e2, e3, i)
+        exit_ = _above(e3, e1, i)
+        if entry and not in_trade:
+            in_trade = True
+        elif exit_ and in_trade:
+            in_trade = False
+        out[i] = prev
+        prev = 1.0 if in_trade else 0.0
+    return out
