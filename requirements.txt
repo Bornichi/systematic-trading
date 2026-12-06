@@ -11,3 +11,4 @@ fredapi
 ib_insync
 # TA-Lib needs the C library first: `brew install ta-lib`, then pip install TA-Lib
 TA-Lib
+pytest

@@ -149,7 +149,7 @@ class SystemPortfolio:
         val_end=None,       # deprecated — ignored, accepted for backwards compatibility
         target_vol=None,    # None = read from asset_params.json _system.target_vol
         vol_window=20,
-        max_weight=0.30,
+        max_weight=0.30,         # per-asset cap as a fraction of the portfolio; None = no cap
         fees=0.001,
         spread=0.001,
         slippage=0.001,
@@ -190,6 +190,8 @@ class SystemPortfolio:
         self.start_date = start_date
         self.is_end     = is_end
         self.vol_window = vol_window
+        if max_weight is not None and not (0 < max_weight <= 1):
+            raise ValueError(f"max_weight must be in (0, 1] or None, got {max_weight}.")
         self.max_weight = max_weight
         self.fees = fees
         self.spread = spread
@@ -652,10 +654,11 @@ class SystemPortfolio:
                 risk_pct * price_for_size / (atr_mult * atr)
             ).replace([np.inf, -np.inf], np.nan)
 
+            # Cap AFTER applying the signal: the Donchian pyramid scales the
+            # signal to 1.5x/2x, so capping first let one asset exceed max_weight.
             weights[ticker] = (
-                self.signals[ticker]
-                * raw_weight.clip(lower=0, upper=self.max_weight)
-            ).fillna(0.0)
+                self.signals[ticker] * raw_weight
+            ).clip(lower=0, upper=self.max_weight).fillna(0.0)
 
         total = weights.sum(axis=1)
         scale = (1.0 / total).clip(upper=1.0).replace(np.inf, 0.0)
